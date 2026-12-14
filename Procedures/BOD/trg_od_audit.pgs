@@ -1,0 +1,315 @@
+/*::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+  ::  Project     : Supabase multi-company login (base do futuro sistema odonto)  ::
+  ::  Schema      : OD - Odontologia                                              ::
+  ::  Object      : triggers *_audit das tabelas do schema od (ad.trg_audit)      ::
+  ::  UsedBy      : Postgres (BEFORE INSERT OR UPDATE)                            ::
+  ::----------------------------------------------------------------------------::
+  ::  Programmer  : Jose Carlos de Oliveira Junior                                ::
+  ::  Date        : 14/10/2026                                                    ::
+  ::  Change      : First version                                                 ::
+  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+  Description:
+    Reusa a function ad.trg_audit() (nr_operator, dh_created, dh_updated) nas
+    tabelas de negocio. Toda tabela nova do schema od recebe o trigger aqui.
+    Repeatable: roda depois de R__trg_audit (ordem alfabetica), que cria a function.
+*/
+
+create or replace trigger pricing_param_audit
+  before insert or update on od.pricing_param
+  for each row execute function ad.trg_audit();
+
+create or replace trigger clinic_expense_audit
+  before insert or update on od.clinic_expense
+  for each row execute function ad.trg_audit();
+
+create or replace trigger pricing_fee_audit
+  before insert or update on od.pricing_fee
+  for each row execute function ad.trg_audit();
+
+create or replace trigger material_audit
+  before insert or update on od.material
+  for each row execute function ad.trg_audit();
+
+create or replace trigger procedure_audit
+  before insert or update on od.procedure
+  for each row execute function ad.trg_audit();
+
+create or replace trigger procedure_material_audit
+  before insert or update on od.procedure_material
+  for each row execute function ad.trg_audit();
+
+create or replace trigger patient_audit
+  before insert or update on od.patient
+  for each row execute function ad.trg_audit();
+
+create or replace trigger patient_note_audit
+  before insert or update on od.patient_note
+  for each row execute function ad.trg_audit();
+
+create or replace trigger specialty_audit
+  before insert or update on od.specialty
+  for each row execute function ad.trg_audit();
+
+create or replace trigger procedure_template_audit
+  before insert or update on od.procedure_template
+  for each row execute function ad.trg_audit();
+
+create or replace trigger professional_audit
+  before insert or update on od.professional
+  for each row execute function ad.trg_audit();
+
+create or replace trigger professional_schedule_audit
+  before insert or update on od.professional_schedule
+  for each row execute function ad.trg_audit();
+
+create or replace trigger appointment_audit
+  before insert or update on od.appointment
+  for each row execute function ad.trg_audit();
+
+create or replace trigger fin_account_audit
+  before insert or update on od.fin_account
+  for each row execute function ad.trg_audit();
+
+create or replace trigger fin_category_audit
+  before insert or update on od.fin_category
+  for each row execute function ad.trg_audit();
+
+create or replace trigger fin_supplier_audit
+  before insert or update on od.fin_supplier
+  for each row execute function ad.trg_audit();
+
+create or replace trigger fin_entry_audit
+  before insert or update on od.fin_entry
+  for each row execute function ad.trg_audit();
+
+create or replace trigger fin_cash_session_audit
+  before insert or update on od.fin_cash_session
+  for each row execute function ad.trg_audit();
+
+create or replace trigger fin_transfer_audit
+  before insert or update on od.fin_transfer
+  for each row execute function ad.trg_audit();
+
+create or replace trigger fin_card_rate_audit
+  before insert or update on od.fin_card_rate
+  for each row execute function ad.trg_audit();
+
+create or replace trigger fin_receivable_audit
+  before insert or update on od.fin_receivable
+  for each row execute function ad.trg_audit();
+
+create or replace trigger health_plan_audit
+  before insert or update on od.health_plan
+  for each row execute function ad.trg_audit();
+
+create or replace trigger health_plan_price_audit
+  before insert or update on od.health_plan_price
+  for each row execute function ad.trg_audit();
+
+create or replace trigger health_guide_audit
+  before insert or update on od.health_guide
+  for each row execute function ad.trg_audit();
+
+create or replace trigger health_guide_item_audit
+  before insert or update on od.health_guide_item
+  for each row execute function ad.trg_audit();
+
+create or replace trigger fin_bank_line_audit
+  before insert or update on od.fin_bank_line
+  for each row execute function ad.trg_audit();
+
+create or replace trigger fin_recurrence_audit
+  before insert or update on od.fin_recurrence
+  for each row execute function ad.trg_audit();
+
+create or replace trigger fin_attachment_audit
+  before insert or update on od.fin_attachment
+  for each row execute function ad.trg_audit();
+
+create or replace trigger branch_setting_audit
+  before insert or update on od.branch_setting
+  for each row execute function ad.trg_audit();
+
+create or replace trigger branch_hour_audit
+  before insert or update on od.branch_hour
+  for each row execute function ad.trg_audit();
+
+create or replace trigger fin_receipt_audit
+  before insert or update on od.fin_receipt
+  for each row execute function ad.trg_audit();
+
+create or replace trigger budget_audit
+  before insert or update on od.budget
+  for each row execute function ad.trg_audit();
+
+create or replace trigger budget_item_audit
+  before insert or update on od.budget_item
+  for each row execute function ad.trg_audit();
+
+create or replace trigger anamnesis_model_audit
+  before insert or update on od.anamnesis_model
+  for each row execute function ad.trg_audit();
+
+create or replace trigger anamnesis_question_audit
+  before insert or update on od.anamnesis_question
+  for each row execute function ad.trg_audit();
+
+create or replace trigger patient_anamnesis_audit
+  before insert or update on od.patient_anamnesis
+  for each row execute function ad.trg_audit();
+
+create or replace trigger patient_anamnesis_answer_audit
+  before insert or update on od.patient_anamnesis_answer
+  for each row execute function ad.trg_audit();
+
+create or replace trigger clinical_evolution_audit
+  before insert or update on od.clinical_evolution
+  for each row execute function ad.trg_audit();
+
+create or replace trigger tooth_mark_audit
+  before insert or update on od.tooth_mark
+  for each row execute function ad.trg_audit();
+
+create or replace trigger document_template_audit
+  before insert or update on od.document_template
+  for each row execute function ad.trg_audit();
+
+create or replace trigger medication_audit
+  before insert or update on od.medication
+  for each row execute function ad.trg_audit();
+
+create or replace trigger patient_document_audit
+  before insert or update on od.patient_document
+  for each row execute function ad.trg_audit();
+
+create or replace trigger patient_document_item_audit
+  before insert or update on od.patient_document_item
+  for each row execute function ad.trg_audit();
+
+create or replace trigger patient_file_audit
+  before insert or update on od.patient_file
+  for each row execute function ad.trg_audit();
+
+create or replace trigger online_booking_audit
+  before insert or update on od.online_booking
+  for each row execute function ad.trg_audit();
+
+create or replace trigger signature_audit
+  before insert or update on od.signature
+  for each row execute function ad.trg_audit();
+
+create or replace trigger whatsapp_setting_audit
+  before insert or update on od.whatsapp_setting
+  for each row execute function ad.trg_audit();
+
+create or replace trigger whatsapp_message_audit
+  before insert or update on od.whatsapp_message
+  for each row execute function ad.trg_audit();
+
+create or replace trigger whatsapp_secret_audit
+  before insert or update on od.whatsapp_secret
+  for each row execute function ad.trg_audit();
+
+create or replace trigger prosthetic_work_audit
+  before insert or update on od.prosthetic_work
+  for each row execute function ad.trg_audit();
+
+create or replace trigger prosthetic_work_step_audit
+  before insert or update on od.prosthetic_work_step
+  for each row execute function ad.trg_audit();
+
+create or replace trigger stock_item_audit
+  before insert or update on od.stock_item
+  for each row execute function ad.trg_audit();
+
+create or replace trigger stock_movement_audit
+  before insert or update on od.stock_movement
+  for each row execute function ad.trg_audit();
+
+create or replace trigger referral_reward_audit
+  before insert or update on od.referral_reward
+  for each row execute function ad.trg_audit();
+
+create or replace trigger notify_setting_audit
+  before insert or update on od.notify_setting
+  for each row execute function ad.trg_audit();
+
+create or replace trigger notify_message_audit
+  before insert or update on od.notify_message
+  for each row execute function ad.trg_audit();
+
+create or replace trigger chart_model_audit
+  before insert or update on od.chart_model
+  for each row execute function ad.trg_audit();
+
+create or replace trigger chart_field_audit
+  before insert or update on od.chart_field
+  for each row execute function ad.trg_audit();
+
+create or replace trigger patient_chart_audit
+  before insert or update on od.patient_chart
+  for each row execute function ad.trg_audit();
+
+create or replace trigger patient_chart_value_audit
+  before insert or update on od.patient_chart_value
+  for each row execute function ad.trg_audit();
+
+create or replace trigger perio_exam_audit
+  before insert or update on od.perio_exam
+  for each row execute function ad.trg_audit();
+
+create or replace trigger perio_tooth_audit
+  before insert or update on od.perio_tooth
+  for each row execute function ad.trg_audit();
+
+create or replace trigger appointment_category_audit
+  before insert or update on od.appointment_category
+  for each row execute function ad.trg_audit();
+
+create or replace trigger appointment_marker_audit
+  before insert or update on od.appointment_marker
+  for each row execute function ad.trg_audit();
+
+create or replace trigger appointment_tag_audit
+  before insert or update on od.appointment_tag
+  for each row execute function ad.trg_audit();
+
+create or replace trigger chair_audit
+  before insert or update on od.chair
+  for each row execute function ad.trg_audit();
+
+create or replace trigger price_table_audit
+  before insert or update on od.price_table
+  for each row execute function ad.trg_audit();
+
+create or replace trigger price_table_item_audit
+  before insert or update on od.price_table_item
+  for each row execute function ad.trg_audit();
+
+create or replace trigger aligner_case_audit
+  before insert or update on od.aligner_case
+  for each row execute function ad.trg_audit();
+
+create or replace trigger aligner_case_event_audit
+  before insert or update on od.aligner_case_event
+  for each row execute function ad.trg_audit();
+
+create or replace trigger radiology_center_audit
+  before insert or update on od.radiology_center
+  for each row execute function ad.trg_audit();
+
+create or replace trigger radiology_request_audit
+  before insert or update on od.radiology_request
+  for each row execute function ad.trg_audit();
+
+create or replace trigger credit_check_audit
+  before insert or update on od.credit_check
+  for each row execute function ad.trg_audit();
+
+create or replace trigger invoice_setting_audit
+  before insert or update on od.invoice_setting
+  for each row execute function ad.trg_audit();
+
+create or replace trigger invoice_audit
+  before insert or update on od.invoice
+  for each row execute function ad.trg_audit();

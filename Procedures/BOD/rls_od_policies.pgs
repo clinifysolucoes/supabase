@@ -1,0 +1,457 @@
+/*::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+  ::  Project     : Supabase multi-company login (base do futuro sistema odonto)  ::
+  ::  Schema      : OD - Odontologia                                              ::
+  ::  Object      : RLS policies de todas as tabelas do schema od                 ::
+  ::  UsedBy      : PostgREST (toda leitura do app passa por aqui)                ::
+  ::----------------------------------------------------------------------------::
+  ::  Programmer  : Jose Carlos de Oliveira Junior                                ::
+  ::  Date        : 14/10/2026                                                    ::
+  ::  Change      : First version                                                 ::
+  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+  Description:
+    Regra central de acesso do negocio: a linha e visivel se (nr_company,
+    nr_branch) esta entre as filiais acessiveis do usuario
+    (private.fn_my_branches). Nunca reimplementar a regra em outra policy.
+    Nao existe policy de INSERT/UPDATE/DELETE: toda escrita passa pelas RPCs
+    SECURITY DEFINER do schema od, que checam a permissao por tela.
+*/
+
+-- od.pricing_param
+drop policy if exists pricing_param_select on od.pricing_param;
+create policy pricing_param_select on od.pricing_param
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.clinic_expense
+drop policy if exists clinic_expense_select on od.clinic_expense;
+create policy clinic_expense_select on od.clinic_expense
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.pricing_fee
+drop policy if exists pricing_fee_select on od.pricing_fee;
+create policy pricing_fee_select on od.pricing_fee
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.material
+drop policy if exists material_select on od.material;
+create policy material_select on od.material
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.procedure
+drop policy if exists procedure_select on od.procedure;
+create policy procedure_select on od.procedure
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.procedure_material
+drop policy if exists procedure_material_select on od.procedure_material;
+create policy procedure_material_select on od.procedure_material
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.patient
+drop policy if exists patient_select on od.patient;
+create policy patient_select on od.patient
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.patient_note
+drop policy if exists patient_note_select on od.patient_note;
+create policy patient_note_select on od.patient_note
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.procedure_template: catalogo global sem policy (so ad.procedure_suggest le)
+
+-- od.specialty
+drop policy if exists specialty_select on od.specialty;
+create policy specialty_select on od.specialty
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.professional
+drop policy if exists professional_select on od.professional;
+create policy professional_select on od.professional
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.professional_schedule
+drop policy if exists professional_schedule_select on od.professional_schedule;
+create policy professional_schedule_select on od.professional_schedule
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.appointment
+drop policy if exists appointment_select on od.appointment;
+create policy appointment_select on od.appointment
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.fin_account
+drop policy if exists fin_account_select on od.fin_account;
+create policy fin_account_select on od.fin_account
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.fin_category
+drop policy if exists fin_category_select on od.fin_category;
+create policy fin_category_select on od.fin_category
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.fin_supplier
+drop policy if exists fin_supplier_select on od.fin_supplier;
+create policy fin_supplier_select on od.fin_supplier
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.fin_entry
+drop policy if exists fin_entry_select on od.fin_entry;
+create policy fin_entry_select on od.fin_entry
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.fin_cash_session
+drop policy if exists fin_cash_session_select on od.fin_cash_session;
+create policy fin_cash_session_select on od.fin_cash_session
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.fin_transfer
+drop policy if exists fin_transfer_select on od.fin_transfer;
+create policy fin_transfer_select on od.fin_transfer
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.fin_card_rate
+drop policy if exists fin_card_rate_select on od.fin_card_rate;
+create policy fin_card_rate_select on od.fin_card_rate
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.fin_receivable
+drop policy if exists fin_receivable_select on od.fin_receivable;
+create policy fin_receivable_select on od.fin_receivable
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.health_plan
+drop policy if exists health_plan_select on od.health_plan;
+create policy health_plan_select on od.health_plan
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.health_plan_price
+drop policy if exists health_plan_price_select on od.health_plan_price;
+create policy health_plan_price_select on od.health_plan_price
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.health_guide
+drop policy if exists health_guide_select on od.health_guide;
+create policy health_guide_select on od.health_guide
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.health_guide_item
+drop policy if exists health_guide_item_select on od.health_guide_item;
+create policy health_guide_item_select on od.health_guide_item
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.fin_bank_line
+drop policy if exists fin_bank_line_select on od.fin_bank_line;
+create policy fin_bank_line_select on od.fin_bank_line
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.fin_recurrence
+drop policy if exists fin_recurrence_select on od.fin_recurrence;
+create policy fin_recurrence_select on od.fin_recurrence
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.fin_attachment
+drop policy if exists fin_attachment_select on od.fin_attachment;
+create policy fin_attachment_select on od.fin_attachment
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.branch_setting
+drop policy if exists branch_setting_select on od.branch_setting;
+create policy branch_setting_select on od.branch_setting
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.branch_hour
+drop policy if exists branch_hour_select on od.branch_hour;
+create policy branch_hour_select on od.branch_hour
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.fin_receipt
+drop policy if exists fin_receipt_select on od.fin_receipt;
+create policy fin_receipt_select on od.fin_receipt
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.budget
+drop policy if exists budget_select on od.budget;
+create policy budget_select on od.budget
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.budget_item
+drop policy if exists budget_item_select on od.budget_item;
+create policy budget_item_select on od.budget_item
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.anamnesis_model
+drop policy if exists anamnesis_model_select on od.anamnesis_model;
+create policy anamnesis_model_select on od.anamnesis_model
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.anamnesis_question
+drop policy if exists anamnesis_question_select on od.anamnesis_question;
+create policy anamnesis_question_select on od.anamnesis_question
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.patient_anamnesis
+drop policy if exists patient_anamnesis_select on od.patient_anamnesis;
+create policy patient_anamnesis_select on od.patient_anamnesis
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.patient_anamnesis_answer
+drop policy if exists patient_anamnesis_answer_select on od.patient_anamnesis_answer;
+create policy patient_anamnesis_answer_select on od.patient_anamnesis_answer
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.clinical_evolution
+drop policy if exists clinical_evolution_select on od.clinical_evolution;
+create policy clinical_evolution_select on od.clinical_evolution
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.tooth_mark
+drop policy if exists tooth_mark_select on od.tooth_mark;
+create policy tooth_mark_select on od.tooth_mark
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.document_template
+drop policy if exists document_template_select on od.document_template;
+create policy document_template_select on od.document_template
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.medication
+drop policy if exists medication_select on od.medication;
+create policy medication_select on od.medication
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.patient_document
+drop policy if exists patient_document_select on od.patient_document;
+create policy patient_document_select on od.patient_document
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.patient_document_item
+drop policy if exists patient_document_item_select on od.patient_document_item;
+create policy patient_document_item_select on od.patient_document_item
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.patient_file
+drop policy if exists patient_file_select on od.patient_file;
+create policy patient_file_select on od.patient_file
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.online_booking
+drop policy if exists online_booking_select on od.online_booking;
+create policy online_booking_select on od.online_booking
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.signature
+drop policy if exists signature_select on od.signature;
+create policy signature_select on od.signature
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.whatsapp_setting
+drop policy if exists whatsapp_setting_select on od.whatsapp_setting;
+create policy whatsapp_setting_select on od.whatsapp_setting
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.whatsapp_message
+drop policy if exists whatsapp_message_select on od.whatsapp_message;
+create policy whatsapp_message_select on od.whatsapp_message
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.prosthetic_work
+drop policy if exists prosthetic_work_select on od.prosthetic_work;
+create policy prosthetic_work_select on od.prosthetic_work
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.prosthetic_work_step
+drop policy if exists prosthetic_work_step_select on od.prosthetic_work_step;
+create policy prosthetic_work_step_select on od.prosthetic_work_step
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.stock_item
+drop policy if exists stock_item_select on od.stock_item;
+create policy stock_item_select on od.stock_item
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.stock_movement
+drop policy if exists stock_movement_select on od.stock_movement;
+create policy stock_movement_select on od.stock_movement
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.referral_reward
+drop policy if exists referral_reward_select on od.referral_reward;
+create policy referral_reward_select on od.referral_reward
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.notify_setting
+drop policy if exists notify_setting_select on od.notify_setting;
+create policy notify_setting_select on od.notify_setting
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.notify_message
+drop policy if exists notify_message_select on od.notify_message;
+create policy notify_message_select on od.notify_message
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.chart_model
+drop policy if exists chart_model_select on od.chart_model;
+create policy chart_model_select on od.chart_model
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.chart_field
+drop policy if exists chart_field_select on od.chart_field;
+create policy chart_field_select on od.chart_field
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.patient_chart
+drop policy if exists patient_chart_select on od.patient_chart;
+create policy patient_chart_select on od.patient_chart
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.patient_chart_value
+drop policy if exists patient_chart_value_select on od.patient_chart_value;
+create policy patient_chart_value_select on od.patient_chart_value
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.perio_exam
+drop policy if exists perio_exam_select on od.perio_exam;
+create policy perio_exam_select on od.perio_exam
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.perio_tooth
+drop policy if exists perio_tooth_select on od.perio_tooth;
+create policy perio_tooth_select on od.perio_tooth
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.appointment_category
+drop policy if exists appointment_category_select on od.appointment_category;
+create policy appointment_category_select on od.appointment_category
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.appointment_marker
+drop policy if exists appointment_marker_select on od.appointment_marker;
+create policy appointment_marker_select on od.appointment_marker
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.appointment_tag
+drop policy if exists appointment_tag_select on od.appointment_tag;
+create policy appointment_tag_select on od.appointment_tag
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.chair
+drop policy if exists chair_select on od.chair;
+create policy chair_select on od.chair
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.price_table
+drop policy if exists price_table_select on od.price_table;
+create policy price_table_select on od.price_table
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.price_table_item
+drop policy if exists price_table_item_select on od.price_table_item;
+create policy price_table_item_select on od.price_table_item
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.aligner_case
+drop policy if exists aligner_case_select on od.aligner_case;
+create policy aligner_case_select on od.aligner_case
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.aligner_case_event
+drop policy if exists aligner_case_event_select on od.aligner_case_event;
+create policy aligner_case_event_select on od.aligner_case_event
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.radiology_center
+drop policy if exists radiology_center_select on od.radiology_center;
+create policy radiology_center_select on od.radiology_center
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.radiology_request
+drop policy if exists radiology_request_select on od.radiology_request;
+create policy radiology_request_select on od.radiology_request
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.credit_check
+drop policy if exists credit_check_select on od.credit_check;
+create policy credit_check_select on od.credit_check
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.invoice_setting
+drop policy if exists invoice_setting_select on od.invoice_setting;
+create policy invoice_setting_select on od.invoice_setting
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
+
+-- od.invoice
+drop policy if exists invoice_select on od.invoice;
+create policy invoice_select on od.invoice
+  for select to authenticated
+  using ((nr_company, nr_branch) in (select mb.nr_company, mb.nr_branch from private.fn_my_branches() mb));
